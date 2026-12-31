@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+@theme {
+  /* Flagship Brand Palette */
+  --color-obsidian: #090B0E;
+  --color-obsidian-soft: #10151D;
+  --color-midnight: #18232E;
+  --color-cobalt: #345DDF;
+  --color-cobalt-bright: #5B82FF;
+  --color-titanium: #929BA5;
+  --color-bone: #EEECE6;
+  --color-bone-light: #F6F4EF;
+  --color-stone: #E3DFD6;
+  --color-ink: #0C0F14;
+
+  /* V2 Refined Athletic Editorial Typography (Self-hosted WOFF2) */
+  --font-display: "Barlow Condensed", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-ar-display: "Alexandria", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-ar-sans: "IBM Plex Sans Arabic", "Alexandria", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #090B0E;
+    color: #EEECE6;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: #090B0E;
+    color: #EEECE6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Independent Arabic Art Direction & Typography */
+  html[lang="ar"],
+  html[lang="ar"] body {
+    font-family: var(--font-ar-sans);
+    letter-spacing: 0 !important;
+  }
+
+  html[lang="ar"] .font-display {
+    font-family: var(--font-ar-display);
+    letter-spacing: 0 !important;
+    line-height: 1.2 !important;
+  }
+
+  html[lang="ar"] .tracking-editorial {
+    letter-spacing: 0 !important;
+  }
+
+  :focus-visible {
+    outline: 2px solid #5B82FF;
+    outline-offset: 3px;
+  }
+}
+
+.tracking-editorial {
+  letter-spacing: 0.2em;
+}
+
+.hairline-dark {
+  border-color: rgba(238, 236, 230, 0.12);
+}
+
+.hairline-light {
+  border-color: rgba(12, 15, 20, 0.12);
+}
+
+.titanium-surface {
+  background: linear-gradient(
+    145deg,
+    rgba(24, 35, 46, 0.78) 0%,
+    rgba(13, 18, 26, 0.92) 55%,
+    rgba(9, 11, 14, 0.98) 100%
+  );
+  border: 1px solid rgba(146, 155, 165, 0.18);
+}
+
+@layer components {
+  /* Primary flagship conversion button with architectural cobalt sweep */
+  .btn-flagship {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    overflow: hidden;
+    font-weight: 600;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .btn-flagship:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-flagship:active {
+    transform: translateY(0);
+  }
+}
+
+/* Reveal clip container for whole-line typography (preserves Arabic ligatures) */
+.line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
